@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>[hidden]{display:none!important}</style>
 <title>Xeno Vanguard</title>
-<meta name="description" content="Ride the beat through 12 levels and boss fights: dodge, jump, laser the drones and chain combos. Free to play in your browser.">
+<meta name="description" content="Ride the beat through 60 levels and boss fights: dodge, jump, laser the drones and chain combos. Free to play in your browser.">
 <meta name="theme-color" content="#07030f">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:title" content="Xeno Vanguard"><meta property="og:description" content="Dodge, shoot drones and take down alien bosses.">
@@ -47,15 +47,15 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 
 #combo{position:fixed;left:0;right:0;z-index:5;pointer-events:none;text-align:center;top:calc(env(safe-area-inset-top,0px) + 74px);text-shadow:0 1px 5px rgba(0,0,0,.9)}
 #combo small{display:block;font-size:.52rem;letter-spacing:.3em}
-#combo b{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--amber);font-variant-numeric:tabular-nums}
+#combo b{font-family:var(--display);font-weight:800;font-size:1rem;color:var(--amber);font-variant-numeric:tabular-nums}
 #combo b{display:inline-block}
 
 #boss{position:fixed;z-index:5;pointer-events:none;left:50%;transform:translateX(-50%);width:min(240px,62vw);top:calc(env(safe-area-inset-top,0px) + 124px);text-align:center;font-size:.58rem;letter-spacing:.24em;color:#ff8aa8;text-shadow:0 1px 6px #000}
 #boss span{display:block;height:8px;margin-top:5px;border:1px solid rgba(255,120,150,.7);border-radius:5px;overflow:hidden;background:rgba(0,0,0,.4)}
 #boss i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff2a55,#ffb04a)}
 
-#banner{position:fixed;left:0;right:0;top:35%;z-index:6;pointer-events:none;text-align:center;opacity:0;padding:0 16px;font-family:var(--display);font-weight:800;font-size:clamp(.95rem,4.4vw,1.35rem);letter-spacing:.12em;text-shadow:0 1px 6px rgba(0,0,0,.9)}
-#hint{position:fixed;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;top:52%;width:max-content;max-width:86vw;text-align:center;font-weight:700;font-size:.74rem;letter-spacing:.08em;line-height:1.5;padding:10px 16px;border:1px solid var(--cyan);border-radius:12px;background:rgba(7,3,15,.8);box-shadow:0 0 18px rgba(53,242,255,.35)}
+#banner{position:fixed;left:0;right:0;top:35%;z-index:6;pointer-events:none;text-align:center;opacity:0;padding:0 16px;font-family:var(--display);font-weight:800;font-size:clamp(.72rem,3.2vw,.95rem);letter-spacing:.1em;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+#hint{position:fixed;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;bottom:calc(env(safe-area-inset-bottom,0px) + 36px);width:max-content;max-width:86vw;text-align:center;font-weight:700;font-size:.6rem;letter-spacing:.06em;line-height:1.4;padding:6px 10px;border:1px solid var(--cyan);border-radius:12px;background:rgba(7,3,15,.8);box-shadow:0 0 18px rgba(53,242,255,.35)}
 
 #fire{position:fixed;z-index:5;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 140px);width:88px;height:88px;padding:0;border-radius:50%;border:3px solid rgba(255,180,110,.9);background:radial-gradient(circle at 50% 38%,#ff9040,#c2300f 68%,#4a0d05);color:#fff;font:800 .82rem var(--display);letter-spacing:.04em;box-shadow:0 0 24px rgba(255,100,30,.55),inset 0 0 16px rgba(255,220,160,.35);touch-action:none;opacity:.92;transition:transform .05s}
 #fire::before{content:'';position:absolute;inset:-18px;border-radius:50%}
@@ -117,10 +117,10 @@ h2{margin:0;font:800 1.35rem var(--display);letter-spacing:.04em;text-shadow:2px
 
 #paused,#rotate,#count{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
 #paused{background:rgba(7,3,15,.9);overflow-y:auto;touch-action:pan-y}
-#count{pointer-events:none;font:800 5rem var(--display);text-shadow:3px 0 var(--hot),-3px 0 var(--cyan),0 4px 24px #000}
+#count{pointer-events:none;font:800 3.2rem var(--display);text-shadow:3px 0 var(--hot),-3px 0 var(--cyan),0 4px 24px #000}
 #rotate{display:none;z-index:10;background:rgba(7,3,15,.95);color:var(--dim);font:700 .85rem var(--mono);letter-spacing:.08em}
 @media (orientation:landscape) and (max-height:480px){#rotate{display:flex}}
-@media (max-height:700px){.panel{gap:10px}.btn{min-height:44px}.stars{font-size:2.2rem}.goals li{padding:6px 10px}}
+@media (max-height:700px){#fire{width:76px;height:76px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}.panel{gap:10px}.btn{min-height:44px}.stars{font-size:2.2rem}.goals li{padding:6px 10px}}
 @media (max-width:359px){#hud .hc{font-size:.54rem}#prog{width:80px}#score{font-size:1.3rem}.icon{width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){.stars i.got{animation:none}}
 </style>
@@ -156,7 +156,7 @@ h2{margin:0;font:800 1.35rem var(--display);letter-spacing:.04em;text-shadow:2px
     <button class="btn" id="b-endless" type="button">ENDLESS RUN<small id="b-endsub"></small></button>
     <div class="row"><button class="btn" id="b-garage" type="button">GARAGE</button><button class="btn" id="b-settings" type="button">SETTINGS</button><button class="btn" id="b-help" type="button">HELP</button></div>
   </div>
-  <div class="panel" id="p-levels" hidden><h2>LEVELS</h2><div id="zones" style="display:flex;flex-direction:column;gap:16px;width:100%"></div><button class="back" type="button">‹ BACK</button></div>
+  <div class="panel" id="p-levels" hidden><button class="back" type="button">‹ BACK</button><h2>LEVELS</h2><div id="zones" style="display:flex;flex-direction:column;gap:16px;width:100%"></div><button class="back" type="button">‹ BACK</button></div>
   <div class="panel" id="p-brief" hidden>
     <div class="note" id="br-zone"></div><h2 id="br-name"></h2><p class="lede" id="br-text"></p><ul class="goals" id="br-goals"></ul>
     <button class="btn primary" id="b-start" type="button">START</button><button class="back" type="button">‹ BACK</button>
@@ -229,7 +229,7 @@ var DUSK_LEVELS=4;       // levels it takes to fall into full night
 var BEST_KEY='pulse-runner-best';
 var TW=1536, TH=420, MG=96, PXB=64;   // graffiti wall texture size, seam margin, texture px per beat of depth
 
-var dprCap=1.25, lowQ=false, gMain=g, errN=0, rsT=0;
+var dprCap=2, lowQ=false, gMain=g, errN=0, rsT=0;
 var fireCd=0, firing=false, beams=[], pops=[], kills=0, shots=0;
 var W=0,H=0,DPR=1,CX=0,HY=0,PY=0,LW=0;
 var state='ready', lane=MID, laneVis=MID, beatPos=0, bpm=BPM0, level=1, prevLevel=1;
@@ -549,11 +549,11 @@ function startMusic(){
 function stopMusic(){ clearInterval(schedTimer); stopVoices(); }
 
 /* ---------- campaign data ---------- */
-var ZONES=['SUNSET STRIP','NEON RAIN','VOID CITY'];
+var ZONES=['SUNSET STRIP','NEON RAIN','VOID CITY'];      // the three looks, also used by endless
 // two: chance a row blocks two lanes, car: chance a block is a drone, gate: chance of a laser fence
 var LEVELS=[
  {n:'FIRST PULSE', bpm:90, len:56, two:0,   car:0,   gate:0,   pw:[],                g:[['orbs',0.6],['clean']],  t:'Learn the road. Dodge the roadblocks and grab the gold.', hint:'SWIPE ◀ ▶ TO CHANGE LANE'},
- {n:'DRONE ALLEY', bpm:92, len:64, two:0.08,car:0.35,gate:0,   pw:[],                g:[['drones',6],['clean']],  t:'Drones are in the air. Line up with one and shoot it.', hint:'HOLD FIRE TO SHOOT DRONES'},
+ {n:'DRONE ALLEY', bpm:92, len:64, two:0.08,car:0.35,gate:0,   pw:[],                g:[['drones',4],['clean']],  t:'Drones are in the air. Line up with one and shoot it.', hint:'HOLD FIRE TO SHOOT DRONES'},
  {n:'POWER SURGE', bpm:95, len:80, two:0.35,car:0.4, gate:0,   pw:['e','m'],         g:[['orbs',0.7],['drones',6]], t:'Shields and magnets are now dropping.', hint:'GRAB THE POWER-UPS'},
  {n:'THE WARDEN',  bpm:97,boss:36,two:0.15,car:0.3, gate:0,   pw:['e','t'],         g:[['hits',1],['combo',5]],  t:'Boss fight. Move under the Warden and keep firing.', hint:'LINE UP WITH THE BOSS AND HOLD FIRE', col:[255,60,70]},
  {n:'JUMP WIRE',   bpm:100,len:80, two:0.3, car:0.3, gate:0.24,pw:['e','m'],         g:[['orbs',0.7],['clean']],  t:'Laser fences cross the whole road. Jump them.', hint:'SWIPE UP TO JUMP THE LASER FENCE'},
@@ -565,6 +565,32 @@ var LEVELS=[
  {n:'BLACKOUT',    bpm:118,len:128,two:0.75,car:0.45,gate:0.2, pw:['e','t','m','x'], g:[['orbs',0.75],['hits',1]], t:'The last stretch before the core.'},
  {n:'PULSE CORE',  bpm:114,boss:72,two:0.45,car:0.4, gate:0.16,pw:['t','e','x','m'], g:[['hits',1],['combo',7]], t:'The source of every machine. Finish it.', col:[200,80,255]}
 ];
+/* levels 13 to 60: twelve more sectors of four, each ending in a boss; difficulty climbs a little at a time */
+var SECTORS=ZONES.concat(['CHROME HARBOR','ACID FLATS','GHOST GRID','IRON DUNES','COBALT RUN','PRISM WARD','STATIC FIELDS','MIRROR MILE',
+  'EMBER YARDS','SIGNAL PEAK','OMEGA SPAN','LAST HORIZON']);
+(function buildLevels(){
+  var names=['OVERPASS','SLIPSTREAM','CROSSFIRE','SWITCHBACK','NIGHT SHIFT','HOT WIRE','UNDERTOW','RICOCHET','FAULT LINE','AFTERBURN','SHORT CIRCUIT','FREEFALL'];
+  var tags=['I','II','III'], bosses=['WARDEN','TYRANT','CORE'], cols=[[255,60,70],[60,220,255],[200,80,255],[255,190,40],[90,255,140]];
+  var goals=['orbs','drones','clean','combo'], i, n, k, len, G;
+  for(i=12;i<60;i++){
+    k=(i-12)/47; n=i-12-Math.floor((i-12)/4);                 // k: 0 to 1 over the new levels, n: count of non-boss levels
+    var bpm=Math.round(108+k*22), sector=(i/4)|0;
+    if(i%4===3){
+      var b=(sector-3);
+      LEVELS.push({n:bosses[b%3]+' MK '+(2+Math.floor(b/3)), bpm:bpm-2, boss:Math.round(44+k*40), two:0.3+k*0.2, car:0.4, gate:0.12+k*0.06, pw:['t','e','x','m'],
+        g:[['hits',1],['combo',6]], t:i===59?'The final machine. Finish it.':'Sector boss. Keep firing and stay out of the red lane.', col:cols[b%5], v:b%3});
+      continue;
+    }
+    len=Math.round((96+k*32)/8)*8;
+    var rows=Math.floor((len-5.5)/2)+1;
+    function goal(type){ return type==='orbs'?['orbs',Math.round((0.68+k*0.08)*100)/100]:type==='drones'?['drones',Math.round(rows*(0.16+k*0.08))]
+      :type==='combo'?['combo',Math.round(16+k*14)]:['clean']; }
+    G=[goal(goals[n%4]), goal(goals[(n+1)%4])];
+    LEVELS.push({n:names[n%12]+' '+tags[Math.floor(n/12)%3], bpm:bpm+(i%4)-1, len:len, two:0.45+k*0.25, car:0.35+k*0.15, gate:0.14+k*0.08, pw:['e','m','t','x'],
+      g:G, t:i%4===0?'A new sector: '+SECTORS[sector]+'.':'A little faster, a little tighter.'});
+  }
+})();
+function themeOf(i){ return ((i/4)|0)%3; }
 var SKINS=[
  {n:'EMBER', need:0,  tail:[255,112,26], body:[28,29,35], top:[6,8,12],    stripe:[40,42,50]},
  {n:'GLACIER',need:5, tail:[60,235,255], body:[34,58,78], top:[8,20,34],   stripe:[70,200,230]},
@@ -620,8 +646,8 @@ function showHome(){
 }
 function showLevels(){
   var h='', z, i, n=unlocked();
-  for(z=0;z<3;z++){
-    h+='<div class="zone"><small>'+ZONES[z]+'</small><div class="grid">';
+  for(z=0;z<LEVELS.length/4;z++){
+    h+='<div class="zone"><small>'+SECTORS[z]+'</small><div class="grid">';
     for(i=z*4;i<z*4+4;i++){
       var lock=i>n, s=bits(save.stars[i]);
       h+='<button type="button" class="tile'+(LEVELS[i].boss?' boss':'')+(i===n&&!s?' next':'')+'" data-i="'+i+'"'+(lock?' disabled':'')+' aria-label="Level '+(i+1)+' '+LEVELS[i].n+(lock?' locked':'')+'"><b>'+(i+1)+'</b><em>'+(lock?'LOCK':(LEVELS[i].boss&&!s?'BOSS':'★★★'.slice(0,s)+'☆☆☆'.slice(0,3-s)))+'</em></button>';
@@ -629,11 +655,12 @@ function showLevels(){
     h+='</div></div>';
   }
   $('zones').innerHTML=h; showScreen('levels');
+  var cur=$('zones').querySelector('[data-i="'+n+'"]'); if(cur&&n>7) cur.scrollIntoView({block:'center'});   // open at the player's level
 }
 var briefIdx=0;
 function showBrief(i){
   briefIdx=i; var L=LEVELS[i];
-  $('br-zone').textContent=ZONES[(i/4)|0]+' · LEVEL '+(i+1);
+  $('br-zone').textContent=SECTORS[(i/4)|0]+' · LEVEL '+(i+1);
   $('br-name').textContent=L.n; $('br-text').textContent=L.t;
   goalList($('br-goals'),i,save.stars[i]|0);
   showScreen('brief');
@@ -652,8 +679,8 @@ function startGame(m,idx){
   initAudio(); resetRun();
   mode=m; curIdx=idx||0; state='play';
   if(mode==='campaign'){
-    var L=LEVELS[curIdx]; level=Math.min(7,1+Math.floor(curIdx*0.7)); bpm=curIdx?Math.min(L.bpm,LEVELS[curIdx-1].bpm):L.bpm; theme=(curIdx/4)|0; forceSec=theme===2?1:0; maxHull=3;
-    if(L.boss) boss={hp:L.boss,max:L.boss,x:0,tx:0,next:8,hurt:0,dead:-1,in:0,mesh:buildBoss(L.col),name:L.n,t0:0,fi:L.boss>60?5:(L.boss>45?6.5:8.5),n:L.boss>60?3:(L.boss>45?2:1),fireAt:9};
+    var L=LEVELS[curIdx]; level=Math.min(7,1+Math.floor(curIdx*0.7)); bpm=curIdx?Math.min(L.bpm,LEVELS[curIdx-1].bpm):L.bpm; theme=themeOf(curIdx); forceSec=theme===2?1:0; maxHull=3;
+    if(L.boss) boss={hp:L.boss,max:L.boss,x:0,tx:0,next:8,hurt:0,dead:-1,in:0,mesh:buildBoss(L.col,L.v),name:L.n,t0:0,fi:L.boss>60?5:(L.boss>45?6.5:8.5),n:L.boss>60?3:(L.boss>45?2:1),fireAt:9};
   } else { level=1; bpm=BPM0; theme=0; forceSec=0; maxHull=3; }
   hull=maxHull; prevLevel=level; skyT=-1; tBpm=mode==='campaign'?LEVELS[curIdx].bpm:bpm; lvlSlow=0;
   setDelay();
@@ -904,7 +931,7 @@ function drawBeams(nx,ny){
 function duskT(){
   if(state==='ready') return 0;
   if(mode==='endless') return clamp(Math.max(0,beatPos)/(LEVEL_BEATS*DUSK_LEVELS),0,1);
-  var L=LEVELS[curIdx], k=L.boss?0.5:clamp(beatPos/L.len,0,1), z=(curIdx/4)|0, i=curIdx%4;
+  var L=LEVELS[curIdx], k=L.boss?0.5:clamp(beatPos/L.len,0,1), z=themeOf(curIdx), i=curIdx%4;
   return clamp([0,0.45,0.65][z]+(i+k)*(z===0?0.12:0.08),0,1);
 }
 var hudCache={};
@@ -968,7 +995,7 @@ function updateBoss(dt){
     for(var di=0;di<nd;di++) obstacles.push({arr:beatPos+dF,lane:ls[di],w:1,type:'b',kind:2+((Math.random()*2)|0),car:true,sl:3.7/dF,done:false});
   }
   if(b.in>=1 && beatPos>=b.fireAt){
-    b.fireAt=beatPos+b.fi; var L0=lane; showBanner('INCOMING'); var F=Math.max(3.6,6.5-0.4*(b.n||1)); obstacles.push({arr:beatPos+F,sl:3.7/F,lane:L0,type:'p',done:false});
+    b.fireAt=beatPos+b.fi; var L0=lane; var F=Math.max(2.6,3.4-0.2*(b.n||1));   /* about 1.5 to 2 seconds of warning */ obstacles.push({arr:beatPos+F,sl:3.7/F,lane:L0,type:'p',done:false});
     if(b.fi<2.2){ var L1=clamp(L0+(Math.random()<0.5?-1:1),0,NL-1); if(L1!==L0) obstacles.push({arr:beatPos+F,sl:3.7/F,lane:L1,type:'p',done:false}); }
     if(AC){ try{ zap(true); }catch(e){} }
   }
@@ -1635,9 +1662,11 @@ function drawItem(o,od,oa,tm,pulse){
       for(i=0;i<L.length;i++){ p=pj(X+L[i][0],L[i][1],od); glowAt(GL_GRN,p[0],p[1],LW*s*(blink?0.55:0.3),oa*(blink?0.9:0.25)); }
     }
   } else if(o.type==='p'){
-    X=o.lane-MID; var q2=pj(X,0.45,od), qx=q2[0], qy=q2[1], gq=pj(X,0,od), gx=gq[0], gy=gq[1], pe=pj(X,0,0);
-    g.strokeStyle='rgba(90,255,150,'+(0.5*oa).toFixed(2)+')'; g.lineWidth=Math.max(2,LW*s*0.5); g.beginPath(); g.moveTo(gx,gy); g.lineTo(pe[0],pe[1]); g.stroke();
-    var pz=1+0.25*Math.sin(tm*20); glowAt(GL_GRN,qx,qy,LW*s*3*pz,oa); glowAt(GL_AB,qx,qy,LW*s*1.2,oa); ring(qx,qy,LW*s*1.1*pz,'120,255,170',oa,tm*3);
+    // a small solid bolt with a dark rim: easy to see, and it never covers the road
+    X=o.lane-MID; p=pj(X,0.4,od); r=Math.max(4,LW*s*0.26);
+    g.fillStyle='#14040a'; g.beginPath(); g.arc(p[0],p[1],r*1.35,0,6.2832); g.fill();
+    g.fillStyle='#ff2e55'; g.beginPath(); g.arc(p[0],p[1],r,0,6.2832); g.fill();
+    g.fillStyle='#fff'; g.beginPath(); g.arc(p[0],p[1],r*0.4,0,6.2832); g.fill();
   } else {
     X=o.lane-MID; var Y=0.3, pull=0;
     if(o.type==='o'){
@@ -1897,11 +1926,17 @@ function draw(dt){
     for(i=0;i<obstacles.length;i++){
       var o2=obstacles[i]; if(o2.type!=='p'||o2.done) continue;
       var od2=(o2.arr-beatPos)*(o2.sl||0.6); if(od2>TRAVEL||od2<-0.1) continue;
-      var oa2=clamp((1-od2/TRAVEL)*4+0.4,0.4,1), X2=o2.lane-MID;
-      var m1=pj(X2-0.5,0,0.1).slice(), m2=pj(X2+0.5,0,0.1).slice(), m3=pj(X2+0.5,0,3.2).slice(), m4=pj(X2-0.5,0,3.2).slice();
-      g.fillStyle='rgba(90,255,150,'+(0.3+0.25*Math.sin(cloudT*14)).toFixed(2)+')'; poly(m1,m2,m3,m4);
-      if(Math.sin(cloudT*14)>0){ var cw=pj(X2,0,0.9).slice(), cs=LW*cw[2]*0.5; g.fillStyle='rgb(255,240,60)'; g.beginPath(); g.moveTo(cw[0]-cs,cw[1]-cs*0.9); g.lineTo(cw[0]+cs,cw[1]-cs*0.9); g.lineTo(cw[0],cw[1]+cs*0.6); g.closePath(); g.fill(); }
-      drawItem(o2,od2,oa2,cloudT,pulse);
+      var X2=o2.lane-MID;
+      // steady red lane marker and one warning sign: no flashing, no beam
+      var m1=pj(X2-0.42,0,0).slice(), m2=pj(X2+0.42,0,0).slice(), m3=pj(X2+0.42,0,od2).slice(), m4=pj(X2-0.42,0,od2).slice();
+      g.fillStyle='rgba(255,46,85,0.22)'; poly(m1,m2,m3,m4);
+      g.strokeStyle='rgba(255,80,110,0.9)'; g.lineWidth=2; g.beginPath(); g.moveTo(m1[0],m1[1]); g.lineTo(m4[0],m4[1]); g.moveTo(m2[0],m2[1]); g.lineTo(m3[0],m3[1]); g.stroke();
+      var cw=pj(X2,0,0.7), cx=cw[0], cy=cw[1], fs=Math.max(9,LW*cw[2]*0.15);
+      g.font='800 '+fs.toFixed(1)+'px Unbounded,"Arial Black",sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+      var tw=g.measureText('INCOMING').width+fs;
+      g.fillStyle='#14040a'; g.fillRect(cx-tw/2,cy-fs,tw,fs*2); g.strokeStyle='#ff506e'; g.strokeRect(cx-tw/2,cy-fs,tw,fs*2);
+      g.fillStyle='#fff'; g.fillText('INCOMING',cx,cy);
+      drawItem(o2,od2,1,cloudT,pulse);
     }
     if(state==='play' && beatPos<shieldUntil){
       var rem=shieldUntil-beatPos, al=rem<2?(Math.sin(cloudT*32)>0?1:0.3):1, sr=LW*0.62;
@@ -1918,7 +1953,7 @@ function draw(dt){
   for(i=0;i<particles.length;i++){
     var p=particles[i]; g.globalAlpha=1-p.life/p.max; g.fillStyle=p.c; g.fillRect(p.x,p.y,p.s,p.s);
   }
-  g.textAlign='center'; g.textBaseline='middle'; g.font='800 '+Math.round(LW*0.28)+'px Unbounded,"Arial Black",sans-serif'; g.fillStyle='#ffd45a';
+  g.textAlign='center'; g.textBaseline='middle'; g.font='800 '+Math.round(LW*0.2)+'px Unbounded,"Arial Black",sans-serif'; g.fillStyle='#ffd45a';
   for(i=0;i<pops.length;i++){ var pp=pops[i]; g.globalAlpha=1-pp.life/0.8; g.fillText(pp.t,pp.x,pp.y-pp.life*LW*0.8); }
   g.globalAlpha=1;
   drawRain(dt);
@@ -1937,7 +1972,7 @@ function adapt(raw){
   if(qTimer<2) return;
   qTimer=0;
   if(ema<0.021) return;                              // holding about 50 fps or better
-  if(dprCap>1){ dprCap=1; setQuality(); } else lowQ=true;
+  if(dprCap>1){ dprCap=dprCap>1.5?1.5:(dprCap>1.25?1.25:1); setQuality(); } else lowQ=true;   // sharpness steps down first, scenery last
 }
 function fail(inUpdate){
   errN++; lowQ=true; g=gMain;
